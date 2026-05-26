@@ -1,0 +1,40 @@
+### ดึงสินค้าทั้งหมด
+GET http://localhost:3000/products
+
+### Filter ตามชื่อ
+GET http://localhost:3000/products?name=keyboard
+
+### Sort ตามราคา
+GET http://localhost:3000/products?sort=price
+
+### ดึงสินค้าชิ้นเดียว
+GET http://localhost:3000/products/1
+
+### เพิ่มสินค้าใหม่
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+  "name": "Monitor",
+  "price": 299.99,
+  "quantity": 3
+}
+
+### อัปเดตสินค้า
+PUT http://localhost:3000/products/1
+Content-Type: application/json
+
+{
+  "price": 39.99
+}
+
+### ลบสินค้า
+DELETE http://localhost:3000/products/1
+
+### ทดสอบ error: ไม่ส่ง name
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+  "price": 10
+}
